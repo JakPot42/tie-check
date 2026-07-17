@@ -21,13 +21,13 @@ Two structural layers, both proven by tests before any matching or scoring code 
 - **The data model has nowhere to store a person's nationality/ethnicity.** The only
   person-representing model (`Researcher`) holds identity fields only. Country lives *only* on
   `Institution`/`Funder` as the organization's public location, never on the person/tie/flag/
-  report. `tests/test_models_no_nationality.py` (mirroring P66) fails if any such field is added.
+  report. `tests/test_models_no_nationality.py` fails if any such field is added.
 - **The scorer is proven location-blind.** `tests/test_scoring_never_touches_country.py`
-  (mirroring P60) asserts the tie scorer takes only `(entry, tie)` and that its source
+  asserts the tie scorer takes only `(entry, tie)` and that its source
   references neither "country" nor "nationality". The risk signal is exclusively list membership.
 - **No person-level aggregate.** The report exposes no score/count/aggregate field, in text or
   JSON — ranked, sourced ties are the whole product. Coverage is a descriptive string.
-- **An output framing guard** (`framing_guard.py`, mirroring P69) scans any Claude-generated
+- **An output framing guard** (`framing_guard.py`) scans any Claude-generated
   text for person-inference (nationality/ethnicity/loyalty/intent/spy) and rejects it, falling
   back to a deterministic result.
 
